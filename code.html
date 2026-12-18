@@ -2,35 +2,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Source Code - EEE213</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Source Code and Reproducibility - EEE213</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #f4f7fb;
+    color: #263445;
+    line-height: 1.7;
+}
+header {
+    background: #17365d;
+    color: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 12px;
+}
+section {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+}
+h2 { color: #17365d; }
+a {
+    color: #1769aa;
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+.button {
+    display: inline-block;
+    background: #1769aa;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    margin: 5px;
+}
+img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+</style>
 </head>
 <body>
-    <h1>Source Code</h1>
 
-    <p>EEE213 - Machine Learning Project</p>
+<header>
+<h1>Source Code and Reproducibility</h1>
+<p>EEE213 - Scientific Programming</p>
+<p>Combined Cycle Power Plant - Final Project</p>
+</header>
 
-    <h2>Python Implementation</h2>
+<section>
+<h2>1. Project Implementation</h2>
+<p>
+The project was implemented using Python.
+Pandas and NumPy were used for data processing,
+while Scikit-learn was used for machine learning.
+</p>
+</section>
 
-    <p>The project was implemented using Python, NumPy and pandas.</p>
+<section>
+<h2>2. Week 09 - Linear Regression</h2>
+<p>
+The first stage included data loading, data quality checks,
+descriptive statistics, correlation analysis and
+Linear Regression.
+</p>
+<ul>
+<li>Dataset: 9,568 observations</li>
+<li>Training samples: 7,654</li>
+<li>Test samples: 1,914</li>
+<li>Baseline MAE: 14.72 MW</li>
+<li>Linear Regression MAE: 4.33 MW</li>
+</ul>
+<a class="button" href="EEE213_Week09.py">Week 09 Python Code</a>
+</section>
 
-    <ul>
-        <li>Data loading and preparation</li>
-        <li>Data quality checks</li>
-        <li>Summary statistics and correlation</li>
-        <li>Baseline model</li>
-        <li>Linear regression models</li>
-        <li>Model evaluation using MAE</li>
-    </ul>
+<section>
+<h2>3. Week 10 - Random Forest Regression</h2>
+<p>
+Random Forest Regression was implemented to improve
+power output prediction. Grid Search and 5-fold
+cross-validation were used for hyperparameter optimization.
+</p>
+<ul>
+<li>Number of folds: 5</li>
+<li>Best n_estimators: 200</li>
+<li>Best max_depth: None</li>
+<li>Mean CV MAE: 2.4679 MW</li>
+<li>Training MAE: 0.8762 MW</li>
+<li>Test MAE: 2.3128 MW</li>
+</ul>
+<a class="button" href="EEE213_Week10.py">Week 10 Python Code</a>
+</section>
 
-    <p>
-        <a href="EEE213_Week09.py">View Python source code</a>
-    </p>
+<section>
+<h2>4. Model Diagnostic Plots</h2>
 
-    <p>
-        <a href="assets__data__eee213__ccpp.csv">View dataset</a>
-    </p>
+<h3>Learning Curve</h3>
+<img src="learning_curve.png" alt="Random Forest Learning Curve">
 
-    <a href="index.html">Back to Home</a>
+<h3>Residual Analysis</h3>
+<img src="residual_analysis.png" alt="Residual Analysis">
+
+<h3>Permutation Importance</h3>
+<img src="permutation_importance.png" alt="Permutation Importance">
+
+</section>
+
+<section>
+<h2>5. Dataset</h2>
+<p>
+The Combined Cycle Power Plant dataset was used
+for training and evaluating the models.
+</p>
+<a class="button" href="assets__data__eee213__ccpp.csv">
+Download Dataset
+</a>
+</section>
+
+<section>
+<h2>6. Software Versions</h2>
+<ul>
+<li>Python: 3.14.8</li>
+<li>NumPy: 2.5.5</li>
+<li>Pandas: 3.1.2</li>
+<li>Scikit-learn: 1.10.0</li>
+</ul>
+</section>
+
+<section>
+<h2>Project Navigation</h2>
+<a href="index.html">Home Page</a> |
+<a href="data-model.html">Data and Machine Learning Models</a> |
+<a href="presentation.html">Project Presentation</a>
+</section>
+
 </body>
 </html>
