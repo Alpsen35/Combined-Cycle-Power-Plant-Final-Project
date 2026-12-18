@@ -4,159 +4,185 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EEE213 - RC Charging Numerical Problem</title>
+<title>Numerical Analysis - CCPP Final Project</title>
 <style>
 body {
     font-family: Arial, sans-serif;
-    max-width: 900px;
+    max-width: 1000px;
     margin: 40px auto;
-    padding: 25px;
+    padding: 20px;
+    background: #f4f7fb;
+    color: #263445;
     line-height: 1.7;
-    color: #24344d;
-    background: #f5f7fa;
 }
-h1, h2 { color: #183153; }
+header {
+    background: #17365d;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
 section {
     background: white;
-    padding: 22px;
-    margin: 20px 0;
+    padding: 25px;
+    margin-top: 22px;
+    border-radius: 10px;
+}
+h2 { color: #17365d; border-bottom: 2px solid #dce4ef; padding-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #dce4ef; padding: 10px; text-align: left; }
+th { background: #eaf0f8; }
+.metric {
+    display: inline-block;
+    background: #eaf2fb;
+    padding: 15px;
+    margin: 5px;
     border-radius: 8px;
 }
-.equation {
-    background: #edf3fa;
-    padding: 15px;
-    text-align: center;
-    font-size: 20px;
-    border-radius: 6px;
-}
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-    font-size: 14px;
-}
-th, td {
-    border: 1px solid #ccd5df;
-    padding: 10px;
-    text-align: center;
-}
-th { background: #e8eef6; }
-.note { color: #555; font-size: 14px; }
+a { color: #1769aa; text-decoration: none; }
+a:hover { text-decoration: underline; }
+footer { text-align: center; margin-top: 30px; color: #667085; }
 </style>
 </head>
 <body>
 
-<h1>Numerical Problem</h1>
-<h2>EEE213 - RC Charging Circuit</h2>
+<header>
+<h1>Numerical Analysis</h1>
+<p>Combined Cycle Power Plant – Final Project</p>
+<p>EEE213 – Scientific Programming</p>
+</header>
 
 <section>
 <h2>1. Problem Statement</h2>
 <p>
-The objective is to calculate the voltage across a capacitor
-during the charging process in a series RC circuit.
-The Explicit Euler and classical Runge-Kutta 4 (RK4)
-methods are used and compared with the exact solution.
-</p>
-
-<h3>Circuit Parameters</h3>
-<ul>
-<li>Supply voltage: Vs = 10 V</li>
-<li>Resistance: R = 1000 Ω</li>
-<li>Capacitance: C = 1000 µF</li>
-<li>Initial capacitor voltage: Vc(0) = 0 V</li>
-<li>Final time: tf = 5 s</li>
-<li>Time constant: τ = RC = 1 s</li>
-</ul>
-<p class="note">
-These parameter values are assumptions used for this numerical example.
+The objective of this project is to analyze the relationship between
+environmental operating conditions and the electrical power output
+of a Combined Cycle Power Plant (CCPP).
+Numerical analysis and regression methods are used to investigate
+the dataset and estimate electrical power output.
 </p>
 </section>
 
 <section>
-<h2>2. Mathematical Model</h2>
-<p>Applying Kirchhoff's Voltage Law:</p>
-<div class="equation">Vs = R i + Vc</div>
-<p>Using the capacitor current equation:</p>
-<div class="equation">i = C (dVc/dt)</div>
-<p>The governing differential equation is:</p>
-<div class="equation">dVc/dt = (Vs - Vc) / (RC)</div>
-<p>Initial condition:</p>
-<div class="equation">Vc(0) = 0 V</div>
-<p>The exact analytical solution is:</p>
-<div class="equation">Vc(t) = Vs [1 - exp(-t/RC)]</div>
-</section>
-
-<section>
-<h2>3. Numerical Methods</h2>
-<p><b>Explicit Euler method:</b></p>
-<div class="equation">
-Vc(n+1) = Vc(n) + h g(tn, Vc(n))
-</div>
-<p><b>Classical fourth-order Runge-Kutta method (RK4):</b></p>
-<div class="equation">
-Vc(n+1) = Vc(n) + h(k1 + 2k2 + 2k3 + k4)/6
-</div>
+<h2>2. Dataset Description</h2>
 <p>
-The methods were tested using step sizes of 0.1 s,
-0.05 s and 0.025 s. The final time was 5 s.
+The project uses the Combined Cycle Power Plant dataset.
+It contains 9,568 observations and five numerical variables.
+</p>
+<table>
+<tr><th>Variable</th><th>Description</th><th>Role</th></tr>
+<tr><td>AT</td><td>Ambient Temperature</td><td>Input</td></tr>
+<tr><td>V</td><td>Exhaust Vacuum</td><td>Input</td></tr>
+<tr><td>AP</td><td>Ambient Pressure</td><td>Input</td></tr>
+<tr><td>RH</td><td>Relative Humidity</td><td>Input</td></tr>
+<tr><td>PE</td><td>Electrical Power Output (MW)</td><td>Target</td></tr>
+</table>
+<div class="metric"><strong>9,568</strong><br>Observations</div>
+<div class="metric"><strong>4</strong><br>Input Variables</div>
+<div class="metric"><strong>1</strong><br>Target Variable</div>
+</section>
+
+<section>
+<h2>3. Data Quality Checks</h2>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Missing values</td><td>None</td></tr>
+<tr><td>Exact duplicate rows</td><td>41</td></tr>
+<tr><td>Dataset observations</td><td>9,568</td></tr>
+</table>
+<p>
+The dataset contains no missing values. A total of 41 exact duplicate
+rows were identified during the data quality assessment.
 </p>
 </section>
 
 <section>
-<h2>4. Results</h2>
-<p><b>Exact solution at t = 5 s:</b> 9.932620530009146 V</p>
-
+<h2>4. Descriptive Statistics</h2>
+<h3>Ambient Temperature (AT)</h3>
 <table>
-<tr>
-<th>Method</th>
-<th>Step size (s)</th>
-<th>Final voltage (V)</th>
-<th>Absolute error (V)</th>
-</tr>
-<tr><td>Euler</td><td>0.100</td><td>9.9484622479</td><td>0.0158417179</td></tr>
-<tr><td>RK4</td><td>0.100</td><td>9.9326202248</td><td>3.05177 × 10⁻⁷</td></tr>
-<tr><td>Euler</td><td>0.050</td><td>9.9407947078</td><td>0.0081741778</td></tr>
-<tr><td>RK4</td><td>0.050</td><td>9.9326205117</td><td>1.82938 × 10⁻⁸</td></tr>
-<tr><td>Euler</td><td>0.025</td><td>9.9367700061</td><td>0.0041494761</td></tr>
-<tr><td>RK4</td><td>0.025</td><td>9.9326205289</td><td>1.11976 × 10⁻⁹</td></tr>
+<tr><th>Statistic</th><th>Value</th></tr>
+<tr><td>Mean</td><td>19.651</td></tr>
+<tr><td>Median</td><td>20.345</td></tr>
+<tr><td>Standard Deviation</td><td>7.452</td></tr>
+<tr><td>Minimum</td><td>1.81</td></tr>
+<tr><td>Maximum</td><td>37.11</td></tr>
+</table>
+
+<h3>Electrical Power Output (PE)</h3>
+<table>
+<tr><th>Statistic</th><th>Value</th></tr>
+<tr><td>Mean</td><td>454.365 MW</td></tr>
+<tr><td>Median</td><td>451.55 MW</td></tr>
+<tr><td>Standard Deviation</td><td>17.067 MW</td></tr>
+<tr><td>Minimum</td><td>420.26 MW</td></tr>
+<tr><td>Maximum</td><td>495.76 MW</td></tr>
 </table>
 </section>
 
 <section>
-<h2>5. Verification</h2>
+<h2>5. Correlation Analysis</h2>
 <p>
-The numerical results were checked against the exact analytical
-solution. When the step size is halved, the Euler error decreases
-by approximately a factor of 2, while the RK4 error decreases
-by approximately a factor of 16.
+Pearson correlation coefficients were used to examine the relationship
+between the input variables and electrical power output.
 </p>
+<table>
+<tr><th>Variable</th><th>Correlation with PE</th><th>Relationship</th></tr>
+<tr><td>AT</td><td>-0.948</td><td>Strong negative</td></tr>
+<tr><td>V</td><td>-0.870</td><td>Strong negative</td></tr>
+<tr><td>AP</td><td>0.518</td><td>Moderate positive</td></tr>
+</table>
 <p>
-At h = 0.025 s, the RK4 result is 9.932620528889384 V.
-The absolute difference from the exact solution is approximately
-1.12 × 10⁻⁹ V.
-</p>
-</section>
-
-<section>
-<h2>6. Physical Interpretation</h2>
-<p>
-The capacitor charges through the resistor and its voltage
-gradually approaches the 10 V supply voltage. At t = 5 s,
-the capacitor voltage is approximately 9.93 V, meaning
-it is almost fully charged. The charging current decreases
-as the capacitor voltage approaches the supply voltage.
+Ambient temperature and exhaust vacuum show strong negative
+correlations with electrical power output. Ambient pressure
+shows a moderate positive correlation.
 </p>
 </section>
 
 <section>
-<h2>7. Model Limitation</h2>
+<h2>6. Baseline and Linear Regression</h2>
 <p>
-The model assumes an ideal capacitor, resistor and voltage source.
-It ignores leakage current, component tolerances and parasitic
-effects. Therefore, the calculated capacitor voltage may differ
-slightly from measurements in a real circuit.
+The dataset was divided into training and test sets. The first
+7,654 observations were used for training and the last 1,914
+observations were used for testing.
+</p>
+<table>
+<tr><th>Model</th><th>Test MAE</th></tr>
+<tr><td>Baseline Model</td><td>14.72 MW</td></tr>
+<tr><td>Linear Regression</td><td>4.33 MW</td></tr>
+</table>
+<p>
+The baseline model produced an MAE of approximately 14.72 MW.
+Linear Regression reduced the test MAE to approximately 4.33 MW,
+indicating a substantial improvement in prediction accuracy.
 </p>
 </section>
+
+<section>
+<h2>7. Conclusion</h2>
+<p>
+The numerical analysis shows that environmental conditions are
+strongly associated with power plant output. In particular,
+ambient temperature has a strong negative correlation with
+electrical power output. Linear Regression performs substantially
+better than the baseline model on the test dataset.
+Further model evaluation and diagnostic analysis are presented
+on the Machine Learning Models page.
+</p>
+</section>
+
+<section>
+<h2>Project Navigation</h2>
+<ul>
+<li><a href="index.html">Home Page</a></li>
+<li><a href="data-model.html">Data and Machine Learning Models</a></li>
+<li><a href="presentation.html">Project Presentation</a></li>
+<li><a href="code.html">Source Code and Reproducibility</a></li>
+</ul>
+</section>
+
+<footer>
+EEE213 – Scientific Programming | Combined Cycle Power Plant Final Project | 2026
+</footer>
 
 </body>
 </html>
