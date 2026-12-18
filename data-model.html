@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Data and Machine Learning Models</title>
+
 <style>
 body {
     font-family: Arial, sans-serif;
@@ -15,6 +16,7 @@ body {
     color: #263445;
     line-height: 1.7;
 }
+
 header {
     background: #17365d;
     color: white;
@@ -22,24 +24,34 @@ header {
     text-align: center;
     border-radius: 12px;
 }
+
 section {
     background: white;
     padding: 25px;
     margin: 22px 0;
     border-radius: 10px;
 }
-h2, h3 { color: #17365d; }
+
+h2, h3 {
+    color: #17365d;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
     margin: 15px 0;
 }
+
 th, td {
     border: 1px solid #ddd;
     padding: 12px;
     text-align: left;
 }
-th { background: #eaf0fa; }
+
+th {
+    background: #eaf0fa;
+}
+
 img {
     width: 100%;
     max-width: 750px;
@@ -48,9 +60,13 @@ img {
     border: 1px solid #ddd;
     border-radius: 8px;
 }
-a { color: #1769aa; }
+
+a {
+    color: #1769aa;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -61,10 +77,12 @@ a { color: #1769aa; }
 
 <section>
 <h2>1. Dataset Description</h2>
+
 <p>
 The project uses the Combined Cycle Power Plant (CCPP)
 dataset containing 9,568 observations and five numerical variables.
 </p>
+
 <table>
 <tr><th>Variable</th><th>Description</th><th>Role</th></tr>
 <tr><td>AT</td><td>Ambient Temperature</td><td>Input</td></tr>
@@ -73,6 +91,7 @@ dataset containing 9,568 observations and five numerical variables.
 <tr><td>RH</td><td>Relative Humidity</td><td>Input</td></tr>
 <tr><td>PE</td><td>Electrical Power Output (MW)</td><td>Target</td></tr>
 </table>
+
 <p><b>Observations:</b> 9,568</p>
 <p><b>Input variables:</b> 4</p>
 <p><b>Target variable:</b> 1</p>
@@ -80,16 +99,19 @@ dataset containing 9,568 observations and five numerical variables.
 
 <section>
 <h2>2. Data Preparation</h2>
+
 <p>
 The first 7,654 observations were used for training
 and the last 1,914 observations were used for testing.
 </p>
+
 <p>Missing values: None</p>
 <p>Exact duplicate rows: 41</p>
 </section>
 
 <section>
 <h2>3. Baseline and Linear Regression</h2>
+
 <table>
 <tr><th>Model</th><th>Test MAE</th></tr>
 <tr><td>Baseline Model</td><td>14.72 MW</td></tr>
@@ -99,12 +121,15 @@ and the last 1,914 observations were used for testing.
 
 <section>
 <h2>4. Random Forest Regression</h2>
+
 <p>
 Random Forest Regression was used to predict electrical
 power output. Hyperparameter optimization was performed
 using GridSearchCV.
 </p>
+
 <h3>Best Parameters</h3>
+
 <table>
 <tr><th>Parameter</th><th>Selected Value</th></tr>
 <tr><td>n_estimators</td><td>200</td></tr>
@@ -114,6 +139,7 @@ using GridSearchCV.
 
 <section>
 <h2>5. Cross-Validation Results</h2>
+
 <table>
 <tr><th>Metric</th><th>Result</th></tr>
 <tr><td>Number of folds</td><td>5</td></tr>
@@ -125,11 +151,13 @@ using GridSearchCV.
 
 <section>
 <h2>6. Final Model Performance</h2>
+
 <table>
 <tr><th>Metric</th><th>Result</th></tr>
 <tr><td>Training MAE</td><td>0.8762 MW</td></tr>
 <tr><td>Test MAE</td><td>2.3128 MW</td></tr>
 </table>
+
 <p>
 The Random Forest model achieved a test MAE of 2.3128 MW.
 The results indicate good predictive performance on unseen data.
@@ -162,12 +190,72 @@ The results indicate good predictive performance on unseen data.
 
 <section>
 <h2>8. Conclusion</h2>
+
 <p>
 Random Forest Regression provided accurate predictions
 of electrical power output. Ambient Temperature (AT)
 was the most influential input variable according to
 permutation importance.
 </p>
+</section>
+
+<section>
+<h2>9. Comparison of Linear Regression and Random Forest</h2>
+
+<table>
+<tr>
+<th>Model</th>
+<th>Test MAE (MW)</th>
+</tr>
+<tr>
+<td>Baseline Model</td>
+<td>14.72</td>
+</tr>
+<tr>
+<td>Linear Regression</td>
+<td>4.33</td>
+</tr>
+<tr>
+<td>Random Forest Regression</td>
+<td>2.3128</td>
+</tr>
+</table>
+
+<p>
+Random Forest Regression achieved the lowest test MAE.
+It improved prediction accuracy compared with Linear Regression
+and the baseline model.
+</p>
+</section>
+
+<section>
+<h2>10. Feature Importance Analysis</h2>
+
+<p>
+Ambient Temperature (AT) was the most influential variable
+in predicting electrical power output.
+</p>
+
+<img src="permutation_importance.png"
+alt="Random Forest Feature Importance">
+</section>
+
+<section>
+<h2>11. Model Diagnostic Analysis</h2>
+
+<p>
+The Random Forest model was evaluated using residual analysis
+and a learning curve. The mean residual was -0.0833 MW,
+and the residual standard deviation was 3.3682 MW.
+</p>
+
+<h3>Learning Curve</h3>
+<img src="learning_curve.png"
+alt="Random Forest Learning Curve">
+
+<h3>Residual Analysis</h3>
+<img src="residual_analysis.png"
+alt="Residual Analysis">
 </section>
 
 <p><a href="index.html">Back to Home</a></p>
