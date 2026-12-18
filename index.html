@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Combined Cycle Power Plant – Final Project</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -15,6 +16,7 @@
             color: #263445;
             background: #f5f7fb;
         }
+
         header {
             background: #17365d;
             color: white;
@@ -22,24 +24,45 @@
             border-radius: 12px;
             text-align: center;
         }
+
         h1 { margin-bottom: 10px; }
+
         h2 {
             color: #17365d;
             border-bottom: 2px solid #dce4ef;
             padding-bottom: 8px;
         }
+
         section {
             background: white;
             padding: 25px;
             margin-top: 22px;
             border-radius: 10px;
         }
+
         a {
             color: #1769aa;
             text-decoration: none;
         }
+
         a:hover { text-decoration: underline; }
+
         li { margin: 10px 0; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th { background: #eaf0fa; }
+
         footer {
             text-align: center;
             margin-top: 30px;
@@ -53,13 +76,17 @@
 
 <header>
     <h1>Combined Cycle Power Plant</h1>
-    <h2 style="color:white; border:none;">Machine Learning – Final Project</h2>
+    <h2 style="color:white; border:none;">
+        Machine Learning – Final Project
+    </h2>
     <p>Electrical and Electronics Engineering</p>
     <p>EEE213 – Scientific Programming</p>
+    <p>Izmir Katip Celebi University</p>
 </header>
 
 <section>
     <h2>Project Overview</h2>
+
     <p>
         This project focuses on predicting electrical power output
         of a Combined Cycle Power Plant using machine learning
@@ -69,6 +96,7 @@
 
 <section>
     <h2>Abstract 1 – Numerical Problem</h2>
+
     <p>
         The numerical problem investigates the relationship between
         environmental operating conditions and electrical power output.
@@ -81,6 +109,7 @@
 
 <section>
     <h2>Abstract 2 – Machine Learning Models</h2>
+
     <p>
         Linear Regression and Random Forest Regression are implemented
         to predict power output. Model performance is evaluated using
@@ -91,17 +120,67 @@
 </section>
 
 <section>
+    <h2>Final Model Results</h2>
+
+    <table>
+        <tr>
+            <th>Model</th>
+            <th>Test MAE (MW)</th>
+        </tr>
+        <tr>
+            <td>Baseline Model</td>
+            <td>14.72</td>
+        </tr>
+        <tr>
+            <td>Linear Regression</td>
+            <td>4.33</td>
+        </tr>
+        <tr>
+            <td>Random Forest Regression</td>
+            <td>2.3128</td>
+        </tr>
+    </table>
+
+    <p>
+        Random Forest Regression achieved the lowest test MAE,
+        demonstrating better prediction accuracy than the
+        baseline and Linear Regression models.
+    </p>
+</section>
+
+<section>
     <h2>Project Pages</h2>
+
     <ul>
-        <li><a href="numerical-problem.html">Numerical Problem and Data Analysis</a></li>
-        <li><a href="data-model.html">Data and Machine Learning Models</a></li>
-        <li><a href="presentation.html">Project Presentation</a></li>
-        <li><a href="code.html">Source Code and Reproducibility</a></li>
+        <li>
+            <a href="numerical-problem.html">
+                Numerical Problem and Data Analysis
+            </a>
+        </li>
+
+        <li>
+            <a href="data-model.html">
+                Data and Machine Learning Models
+            </a>
+        </li>
+
+        <li>
+            <a href="presentation.html">
+                Project Presentation
+            </a>
+        </li>
+
+        <li>
+            <a href="code.html">
+                Source Code and Reproducibility
+            </a>
+        </li>
     </ul>
 </section>
 
 <section>
     <h2>Source Code and Repository</h2>
+
     <p>
         GitHub Repository:
         <a href="https://github.com/Alpsen35/Combined-Cycle-Power-Plant-Final-Project">
