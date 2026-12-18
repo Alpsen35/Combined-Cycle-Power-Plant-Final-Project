@@ -4,42 +4,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data and Machine Learning Models</title>
+<title>Data and Machine Learning Models - EEE213</title>
 
 <style>
 body {
     font-family: Arial, sans-serif;
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 20px;
-    background: #f4f7fb;
-    color: #263445;
     line-height: 1.7;
+    margin: 0;
+    padding: 30px;
+    background: #f4f6f9;
+    color: #333;
 }
 
-header {
-    background: #17365d;
-    color: white;
-    padding: 30px;
-    text-align: center;
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 35px;
     border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+h1, h2, h3 {
+    color: #17365d;
+}
+
+h1 {
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
 }
 
 section {
-    background: white;
-    padding: 25px;
-    margin: 22px 0;
-    border-radius: 10px;
-}
-
-h2, h3 {
-    color: #17365d;
+    margin: 30px 0;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 15px 0;
+    margin: 18px 0;
 }
 
 th, td {
@@ -49,38 +56,63 @@ th, td {
 }
 
 th {
-    background: #eaf0fa;
+    background: #17365d;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f2f5f8;
 }
 
 img {
-    width: 100%;
-    max-width: 750px;
     display: block;
-    margin: 20px auto;
-    border: 1px solid #ddd;
+    max-width: 100%;
+    height: auto;
+    margin: 18px auto;
     border-radius: 8px;
 }
 
 a {
     color: #1769aa;
 }
+
+.back {
+    margin-top: 35px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 18px;
+    }
+    th, td {
+        padding: 8px;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<header>
+<div class="container">
+
 <h1>Data and Machine Learning Models</h1>
-<p>Combined Cycle Power Plant – Final Project</p>
-<p>EEE213 – Scientific Programming</p>
-</header>
+
+<p class="subtitle">
+Combined Cycle Power Plant – Final Project<br>
+EEE213 – Scientific Programming
+</p>
 
 <section>
 <h2>1. Dataset Description</h2>
 
 <p>
-The project uses the Combined Cycle Power Plant (CCPP)
-dataset containing 9,568 observations and five numerical variables.
+The project uses the Combined Cycle Power Plant (CCPP) dataset
+containing 9,568 observations and five numerical variables.
 </p>
 
 <table>
@@ -92,9 +124,9 @@ dataset containing 9,568 observations and five numerical variables.
 <tr><td>PE</td><td>Electrical Power Output (MW)</td><td>Target</td></tr>
 </table>
 
-<p><b>Observations:</b> 9,568</p>
-<p><b>Input variables:</b> 4</p>
-<p><b>Target variable:</b> 1</p>
+<p><strong>Observations:</strong> 9,568</p>
+<p><strong>Input variables:</strong> 4</p>
+<p><strong>Target variable:</strong> 1</p>
 </section>
 
 <section>
@@ -105,8 +137,8 @@ The first 7,654 observations were used for training
 and the last 1,914 observations were used for testing.
 </p>
 
-<p>Missing values: None</p>
-<p>Exact duplicate rows: 41</p>
+<p><strong>Missing values:</strong> None</p>
+<p><strong>Exact duplicate rows:</strong> 41</p>
 </section>
 
 <section>
@@ -123,9 +155,8 @@ and the last 1,914 observations were used for testing.
 <h2>4. Random Forest Regression</h2>
 
 <p>
-Random Forest Regression was used to predict electrical
-power output. Hyperparameter optimization was performed
-using GridSearchCV.
+Random Forest Regression was used to predict electrical power output.
+Hyperparameter optimization was performed using GridSearchCV.
 </p>
 
 <h3>Best Parameters</h3>
@@ -161,6 +192,8 @@ using GridSearchCV.
 <p>
 The Random Forest model achieved a test MAE of 2.3128 MW.
 The results indicate good predictive performance on unseen data.
+The difference between training and test errors is also considered
+when evaluating model generalization.
 </p>
 </section>
 
@@ -168,16 +201,19 @@ The results indicate good predictive performance on unseen data.
 <h2>7. Model Diagnostics</h2>
 
 <h3>Learning Curve</h3>
-<img src="learning_curve.png" alt="Random Forest Learning Curve">
+<img src="learning_curve.png"
+alt="Random Forest Learning Curve">
 
 <h3>Residual Analysis</h3>
-<img src="residual_analysis.png" alt="Residual Analysis">
+<img src="residual_analysis.png"
+alt="Residual Analysis">
 
-<p>Mean residual: -0.0833 MW</p>
-<p>Residual standard deviation: 3.3682 MW</p>
+<p><strong>Mean residual:</strong> -0.0833 MW</p>
+<p><strong>Residual standard deviation:</strong> 3.3682 MW</p>
 
 <h3>Permutation Importance</h3>
-<img src="permutation_importance.png" alt="Permutation Importance">
+<img src="permutation_importance.png"
+alt="Permutation Importance">
 
 <table>
 <tr><th>Feature</th><th>Importance (MW)</th></tr>
@@ -192,10 +228,9 @@ The results indicate good predictive performance on unseen data.
 <h2>8. Conclusion</h2>
 
 <p>
-Random Forest Regression provided accurate predictions
-of electrical power output. Ambient Temperature (AT)
-was the most influential input variable according to
-permutation importance.
+Random Forest Regression provided accurate predictions of
+electrical power output. Ambient Temperature (AT) was the most
+influential input variable according to permutation importance.
 </p>
 </section>
 
@@ -203,22 +238,10 @@ permutation importance.
 <h2>9. Comparison of Linear Regression and Random Forest</h2>
 
 <table>
-<tr>
-<th>Model</th>
-<th>Test MAE (MW)</th>
-</tr>
-<tr>
-<td>Baseline Model</td>
-<td>14.72</td>
-</tr>
-<tr>
-<td>Linear Regression</td>
-<td>4.33</td>
-</tr>
-<tr>
-<td>Random Forest Regression</td>
-<td>2.3128</td>
-</tr>
+<tr><th>Model</th><th>Test MAE (MW)</th></tr>
+<tr><td>Baseline Model</td><td>14.72</td></tr>
+<tr><td>Linear Regression</td><td>4.33</td></tr>
+<tr><td>Random Forest Regression</td><td>2.3128</td></tr>
 </table>
 
 <p>
@@ -228,37 +251,10 @@ and the baseline model.
 </p>
 </section>
 
-<section>
-<h2>10. Feature Importance Analysis</h2>
-
-<p>
-Ambient Temperature (AT) was the most influential variable
-in predicting electrical power output.
+<p class="back">
+<a href="index.html">Back to Home</a>
 </p>
 
-<img src="permutation_importance.png"
-alt="Random Forest Feature Importance">
-</section>
-
-<section>
-<h2>11. Model Diagnostic Analysis</h2>
-
-<p>
-The Random Forest model was evaluated using residual analysis
-and a learning curve. The mean residual was -0.0833 MW,
-and the residual standard deviation was 3.3682 MW.
-</p>
-
-<h3>Learning Curve</h3>
-<img src="learning_curve.png"
-alt="Random Forest Learning Curve">
-
-<h3>Residual Analysis</h3>
-<img src="residual_analysis.png"
-alt="Residual Analysis">
-</section>
-
-<p><a href="index.html">Back to Home</a></p>
-
+</div>
 </body>
 </html>
