@@ -2,35 +2,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Data and Model - EEE213</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data and Machine Learning Models</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #f4f7fb;
+    color: #263445;
+    line-height: 1.7;
+}
+header {
+    background: #17365d;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+}
+section {
+    background: white;
+    padding: 25px;
+    margin: 22px 0;
+    border-radius: 10px;
+}
+h2, h3 { color: #17365d; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+th { background: #eaf0fa; }
+img {
+    width: 100%;
+    max-width: 750px;
+    display: block;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+a { color: #1769aa; }
+</style>
 </head>
 <body>
-    <h1>Data and Model</h1>
 
-    <p>EEE213 - Machine Learning Project</p>
+<header>
+<h1>Data and Machine Learning Models</h1>
+<p>Combined Cycle Power Plant – Final Project</p>
+<p>EEE213 – Scientific Programming</p>
+</header>
 
-    <h2>Dataset</h2>
-    <p>The project uses the Combined Cycle Power Plant dataset.</p>
+<section>
+<h2>1. Dataset Description</h2>
+<p>
+The project uses the Combined Cycle Power Plant (CCPP)
+dataset containing 9,568 observations and five numerical variables.
+</p>
+<table>
+<tr><th>Variable</th><th>Description</th><th>Role</th></tr>
+<tr><td>AT</td><td>Ambient Temperature</td><td>Input</td></tr>
+<tr><td>V</td><td>Exhaust Vacuum</td><td>Input</td></tr>
+<tr><td>AP</td><td>Ambient Pressure</td><td>Input</td></tr>
+<tr><td>RH</td><td>Relative Humidity</td><td>Input</td></tr>
+<tr><td>PE</td><td>Electrical Power Output (MW)</td><td>Target</td></tr>
+</table>
+<p><b>Observations:</b> 9,568</p>
+<p><b>Input variables:</b> 4</p>
+<p><b>Target variable:</b> 1</p>
+</section>
 
-    <ul>
-        <li>Ambient Temperature (AT)</li>
-        <li>Exhaust Vacuum (V)</li>
-        <li>Ambient Pressure (AP)</li>
-        <li>Relative Humidity (RH)</li>
-        <li>Electrical Power Output (PE)</li>
-    </ul>
+<section>
+<h2>2. Data Preparation</h2>
+<p>
+The first 7,654 observations were used for training
+and the last 1,914 observations were used for testing.
+</p>
+<p>Missing values: None</p>
+<p>Exact duplicate rows: 41</p>
+</section>
 
-    <h2>Machine Learning</h2>
-    <p>Baseline and linear regression models are evaluated.</p>
+<section>
+<h2>3. Baseline and Linear Regression</h2>
+<table>
+<tr><th>Model</th><th>Test MAE</th></tr>
+<tr><td>Baseline Model</td><td>14.72 MW</td></tr>
+<tr><td>Linear Regression</td><td>4.33 MW</td></tr>
+</table>
+</section>
 
-    <h2>Results</h2>
-    <ul>
-        <li>Baseline MAE: 14.723 MW</li>
-        <li>AT Regression MAE: 4.333 MW</li>
-        <li>V Regression MAE: 6.488 MW</li>
-    </ul>
+<section>
+<h2>4. Random Forest Regression</h2>
+<p>
+Random Forest Regression was used to predict electrical
+power output. Hyperparameter optimization was performed
+using GridSearchCV.
+</p>
+<h3>Best Parameters</h3>
+<table>
+<tr><th>Parameter</th><th>Selected Value</th></tr>
+<tr><td>n_estimators</td><td>200</td></tr>
+<tr><td>max_depth</td><td>None</td></tr>
+</table>
+</section>
 
-    <a href="index.html">Back to Home</a>
+<section>
+<h2>5. Cross-Validation Results</h2>
+<table>
+<tr><th>Metric</th><th>Result</th></tr>
+<tr><td>Number of folds</td><td>5</td></tr>
+<tr><td>Random seed</td><td>42</td></tr>
+<tr><td>Mean CV MAE</td><td>2.4679 MW</td></tr>
+<tr><td>CV Standard Deviation</td><td>0.0463 MW</td></tr>
+</table>
+</section>
+
+<section>
+<h2>6. Final Model Performance</h2>
+<table>
+<tr><th>Metric</th><th>Result</th></tr>
+<tr><td>Training MAE</td><td>0.8762 MW</td></tr>
+<tr><td>Test MAE</td><td>2.3128 MW</td></tr>
+</table>
+<p>
+The Random Forest model achieved a test MAE of 2.3128 MW.
+The results indicate good predictive performance on unseen data.
+</p>
+</section>
+
+<section>
+<h2>7. Model Diagnostics</h2>
+
+<h3>Learning Curve</h3>
+<img src="learning_curve.png" alt="Random Forest Learning Curve">
+
+<h3>Residual Analysis</h3>
+<img src="residual_analysis.png" alt="Residual Analysis">
+
+<p>Mean residual: -0.0833 MW</p>
+<p>Residual standard deviation: 3.3682 MW</p>
+
+<h3>Permutation Importance</h3>
+<img src="permutation_importance.png" alt="Permutation Importance">
+
+<table>
+<tr><th>Feature</th><th>Importance (MW)</th></tr>
+<tr><td>AT</td><td>13.8512</td></tr>
+<tr><td>V</td><td>2.7809</td></tr>
+<tr><td>RH</td><td>0.7781</td></tr>
+<tr><td>AP</td><td>0.7601</td></tr>
+</table>
+</section>
+
+<section>
+<h2>8. Conclusion</h2>
+<p>
+Random Forest Regression provided accurate predictions
+of electrical power output. Ambient Temperature (AT)
+was the most influential input variable according to
+permutation importance.
+</p>
+</section>
+
+<p><a href="index.html">Back to Home</a></p>
+
 </body>
 </html>
