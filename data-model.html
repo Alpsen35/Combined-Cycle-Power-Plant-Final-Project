@@ -86,9 +86,11 @@ a {
     body {
         padding: 10px;
     }
+
     .container {
         padding: 18px;
     }
+
     th, td {
         padding: 8px;
     }
@@ -97,7 +99,6 @@ a {
 </head>
 
 <body>
-
 <div class="container">
 
 <h1>Data and Machine Learning Models</h1>
@@ -204,12 +205,23 @@ when evaluating model generalization.
 <img src="learning_curve.png"
 alt="Random Forest Learning Curve">
 
+<p>
+The validation MAE decreases as the training sample size increases.
+The final training MAE is 0.8762 MW, while the test MAE is
+2.3128 MW, indicating a generalization gap.
+</p>
+
 <h3>Residual Analysis</h3>
 <img src="residual_analysis.png"
 alt="Residual Analysis">
 
 <p><strong>Mean residual:</strong> -0.0833 MW</p>
 <p><strong>Residual standard deviation:</strong> 3.3682 MW</p>
+
+<p>
+Residuals are generally concentrated around zero, although
+some outliers are present.
+</p>
 
 <h3>Permutation Importance</h3>
 <img src="permutation_importance.png"
@@ -222,6 +234,12 @@ alt="Permutation Importance">
 <tr><td>RH</td><td>0.7781</td></tr>
 <tr><td>AP</td><td>0.7601</td></tr>
 </table>
+
+<p>
+Ambient Temperature (AT) is the most influential feature,
+followed by Exhaust Vacuum (V), Relative Humidity (RH),
+and Ambient Pressure (AP).
+</p>
 </section>
 
 <section>
@@ -251,37 +269,58 @@ and the baseline model.
 </p>
 </section>
 
+<section>
+<h2>10. Diagnostic Findings</h2>
+
+<h3>Learning Curve</h3>
+<p>
+As the training sample size increases, the validation MAE
+decreases. The difference between training and test errors
+indicates a generalization gap.
+</p>
+
+<h3>Residual Analysis</h3>
+<p>
+The mean residual is -0.0833 MW, and the residual standard
+deviation is 3.3682 MW. Residuals are generally concentrated
+around zero, although some outliers are present.
+</p>
+
+<h3>Permutation Importance</h3>
+<p>
+Ambient Temperature (AT) is the most influential feature
+with an importance of 13.8512 MW. It is followed by
+Exhaust Vacuum (V) at 2.7809 MW, Relative Humidity (RH)
+at 0.7781 MW, and Ambient Pressure (AP) at 0.7601 MW.
+</p>
+</section>
+
+<section>
+<h2>11. References</h2>
+
+<p>
+[1] P. Tüfekci and H. Kaya, "Combined Cycle Power Plant
+Data Set," UCI Machine Learning Repository, 2014.
+doi: 10.24432/C5002N.
+</p>
+
+<p>
+[2] L. Breiman, "Random forests," Machine Learning,
+vol. 45, pp. 5–32, 2001.
+doi: 10.1023/A:1010933404324.
+</p>
+
+<p>
+[3] F. Pedregosa et al., "Scikit-learn: Machine learning
+in Python," Journal of Machine Learning Research,
+vol. 12, pp. 2825–2830, 2011.
+</p>
+</section>
+
 <p class="back">
 <a href="index.html">Back to Home</a>
 </p>
 
 </div>
-    
-<section>
-  <h2>Diagnostic Findings</h2>
-
-  <h3>Learning Curve</h3>
-  <p>
-    As the training sample size increases, the validation MAE
-    decreases. The final training MAE is 0.8762 MW, while the
-    test MAE is 2.3128 MW. This indicates a generalization gap.
-  </p>
-
-  <h3>Residual Analysis</h3>
-  <p>
-    The mean residual is -0.0833 MW, and the residual standard
-    deviation is 3.3682 MW. Residuals are generally concentrated
-    around zero, although some outliers are present.
-  </p>
-
-  <h3>Permutation Importance</h3>
-  <p>
-    Ambient Temperature (AT) is the most influential feature
-    with an importance of 13.8512 MW. It is followed by
-    Exhaust Vacuum (V) at 2.7809 MW, Relative Humidity (RH)
-    at 0.7781 MW, and Ambient Pressure (AP) at 0.7601 MW.
-  </p>
-</section>
-
 </body>
 </html>
