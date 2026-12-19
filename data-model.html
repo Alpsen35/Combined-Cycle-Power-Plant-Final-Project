@@ -256,5 +256,32 @@ and the baseline model.
 </p>
 
 </div>
+    
+<section>
+  <h2>Diagnostic Findings</h2>
+
+  <h3>Learning Curve</h3>
+  <p>
+    As the training sample size increases, the validation MAE
+    decreases. The final training MAE is 0.8762 MW, while the
+    test MAE is 2.3128 MW. This indicates a generalization gap.
+  </p>
+
+  <h3>Residual Analysis</h3>
+  <p>
+    The mean residual is -0.0833 MW, and the residual standard
+    deviation is 3.3682 MW. Residuals are generally concentrated
+    around zero, although some outliers are present.
+  </p>
+
+  <h3>Permutation Importance</h3>
+  <p>
+    Ambient Temperature (AT) is the most influential feature
+    with an importance of 13.8512 MW. It is followed by
+    Exhaust Vacuum (V) at 2.7809 MW, Relative Humidity (RH)
+    at 0.7781 MW, and Ambient Pressure (AP) at 0.7601 MW.
+  </p>
+</section>
+
 </body>
 </html>
